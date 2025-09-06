@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import Country from '../../models/country';
 import Holiday from '../../models/holiday';
 import { HolidayService } from '../../services/holiday.service';
 import { ActivatedRoute } from '@angular/router';
@@ -10,7 +9,6 @@ import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-country-details',
-  standalone: true,
   imports: [MatIconModule, CommonModule, MatButtonModule],
   templateUrl: './country-details.component.html',
   styleUrl: './country-details.component.scss',

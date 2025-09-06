@@ -11,18 +11,17 @@ import CountryRandom from '../../models/country-random';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-countries',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatCardModule,
-    FormsModule,
-    MatInputModule,
-    MatIconModule,
-    RouterLink,
-  ],
-  templateUrl: './countries.component.html',
-  styleUrl: './countries.component.scss',
+    selector: 'app-countries',
+    imports: [
+        CommonModule,
+        MatCardModule,
+        FormsModule,
+        MatInputModule,
+        MatIconModule,
+        RouterLink,
+    ],
+    templateUrl: './countries.component.html',
+    styleUrl: './countries.component.scss'
 })
 export class CountriesComponent {
   private _service = inject(CountryService);
