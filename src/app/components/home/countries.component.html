@@ -1,0 +1,48 @@
+<div class="main">
+  <div class="countries">
+    <div class="search">
+      <mat-form-field appearance="outline">
+        <mat-label>Search</mat-label>
+        <input
+          matInput
+          #searchInput
+          type="search"
+          (input)="fetchCountries(searchInput.value)"
+        />
+        <mat-icon matIconSuffix fontIcon="search"></mat-icon>
+      </mat-form-field>
+    </div>
+    <div class="countries-list">
+      @for (country of countries$ | async; track country.countryCode) {
+        <mat-card class="country-card">
+          <mat-card-header>
+            <mat-card-title
+              class="country-name-link"
+              routerLink="{{ country.countryCode }}"
+              >{{ country.name }}</mat-card-title
+            >
+            <mat-card-subtitle>{{ country.countryCode }}</mat-card-subtitle>
+          </mat-card-header>
+        </mat-card>
+      }
+    </div>
+  </div>
+  <div class="widget">
+    @for (country of randomCountries$ | async; track country.countryCode) {
+      <mat-card class="country-card">
+        <mat-card-header>
+          <mat-card-title class="country-name-link">{{
+            country.name
+          }}</mat-card-title>
+          <mat-card-subtitle>{{ country.countryCode }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>
+            {{ country.holiday.name }} —
+            {{ country.holiday.date | date }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</div>

@@ -1,0 +1,47 @@
+.main {
+  // padding-top: 10px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+
+  .countries {
+    width: 70%;
+    display: block;
+
+    .search {
+      margin: 10px 0 0 5px;
+    }
+
+    .countries-list {
+      height: 80%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-around;
+
+      row-gap: 20px;
+
+      .country-card {
+        width: 30%;
+        height: 10%;
+        .country-name-link {
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .widget {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+
+    .country-card {
+      width: 80%;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<div class="main">
+  <div class="title">
+    <h2>Holidays for {{ code }}:</h2>
+  </div>
+  <div class="year-switch">
+    <button mat-icon-button (click)="decrementYear()">
+      <mat-icon>arrow_back_ios</mat-icon>
+    </button>
+    <h5>{{ year }}</h5>
+    <button mat-icon-button (click)="incrementYear()">
+      <mat-icon>arrow_forward_ios</mat-icon>
+    </button>
+  </div>
+  <div class="holidays-list">
+    @for (holiday of holidays$ | async; track $index) {
+      <div>
+        {{ holiday.name }} {{ holiday.date | date }}
+        {{ holiday.types.join(", ") }}
+      </div>
+      <div>--------------------------------------</div>
+    }
+  </div>
+</div>
